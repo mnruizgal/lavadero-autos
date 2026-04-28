@@ -21,7 +21,7 @@ export function ServiciosTabla({ servicios }: { servicios: Servicio[] }) {
   }
 
   function toggle(id: string, activo: boolean) {
-    startTransition(() => toggleActivoAction(id, !activo));
+    startTransition(() => { toggleActivoAction(id, !activo); });
   }
 
   return (

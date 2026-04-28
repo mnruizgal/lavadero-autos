@@ -43,7 +43,7 @@ export function TrabajoFila({ trabajo, nombreServicio }: Props) {
   const texto = TEXTO_BOTON[trabajo.estado];
 
   function avanzar() {
-    if (siguiente) startTransition(() => cambiarEstadoAction(trabajo.id, siguiente));
+    if (siguiente) startTransition(() => { cambiarEstadoAction(trabajo.id, siguiente); });
   }
 
   return (

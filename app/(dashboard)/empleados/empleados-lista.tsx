@@ -11,7 +11,7 @@ import type { Empleado } from "@/lib/types";
 export function EmpleadosLista({ empleados }: { empleados: Empleado[] }) {
   const [, startTransition] = useTransition();
   function toggle(id: string, activo: boolean) {
-    startTransition(() => toggleEmpleadoAction(id, !activo));
+    startTransition(() => { toggleEmpleadoAction(id, !activo); });
   }
 
   return (
