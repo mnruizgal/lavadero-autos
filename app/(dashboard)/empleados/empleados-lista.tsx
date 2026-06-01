@@ -28,7 +28,7 @@ export function EmpleadosLista({ empleados }: { empleados: Empleado[] }) {
         </thead>
         <tbody>
           {empleados.map(e => (
-            <tr key={e.id} className="border-b border-slate-100 last:border-0">
+            <tr key={e.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
               <td className="px-4 py-3">
                 <Link href={`/empleados/${e.id}`} className="font-medium hover:underline cursor-pointer">
                   {e.nombre}

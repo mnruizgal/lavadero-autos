@@ -57,7 +57,10 @@ export default async function CajaPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold">Caja</h1>
+      <div>
+        <h1 className="text-2xl font-bold">Caja</h1>
+        <p className="text-sm text-slate-500 mt-0.5">Control de ingresos, gastos y cierre</p>
+      </div>
 
       <form className="flex items-end gap-2 flex-wrap">
         <div className="flex flex-col gap-2">
@@ -116,7 +119,7 @@ export default async function CajaPage({
             </thead>
             <tbody>
               {gastos.map(g => (
-                <tr key={g.id} className="border-b border-slate-100 last:border-0">
+                <tr key={g.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
                   <td className="px-4 py-3">{formatearFecha(g.fecha)}</td>
                   <td className="px-4 py-3">{g.descripcion}</td>
                   <td className="px-4 py-3"><Badge>{g.categoria}</Badge></td>

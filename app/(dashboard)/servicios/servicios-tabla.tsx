@@ -38,7 +38,7 @@ export function ServiciosTabla({ servicios }: { servicios: Servicio[] }) {
         </thead>
         <tbody>
           {servicios.map(s => (
-            <tr key={s.id} className="border-b border-slate-100 last:border-0">
+            <tr key={s.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
               <td className="px-4 py-3 font-medium">{s.nombre}</td>
               <td className="px-4 py-3 text-slate-600">{s.categoria}</td>
               <td className="px-4 py-3">

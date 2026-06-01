@@ -11,7 +11,7 @@ import {
   type MetodoPago,
 } from "@/lib/constants";
 import { ComparacionSemanal } from "./comparacion-semanal";
-import { TriangleAlert } from "lucide-react";
+import { TriangleAlert, Car, TrendingUp, Star } from "lucide-react";
 import type { Trabajo, Servicio } from "@/lib/types";
 
 // Parsea YYYY-MM-DD como fecha local (sin desfase UTC)
@@ -89,54 +89,80 @@ export default async function DashboardPage() {
   for (const t of trabajosHoy) {
     if (t.metodo_pago !== "cuenta") ingresosPorMetodo[t.metodo_pago] += Number(t.precio_cobrado);
   }
+  const totalIngresosHoy = Object.values(ingresosPorMetodo).reduce((a, b) => a + b, 0);
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
+      <div>
+        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <p className="text-sm text-slate-500 mt-0.5">Resumen del día</p>
+      </div>
 
+      {/* Metric cards */}
       <div className="grid sm:grid-cols-3 gap-4">
-        <Card><CardHeader><CardTitle>Vehículos hoy</CardTitle></CardHeader>
-          <CardContent><p className="text-4xl font-mono">{trabajosHoy.length}</p></CardContent>
+        <Card className="relative overflow-hidden">
+          <div className="absolute top-4 right-4 w-10 h-10 rounded-lg bg-sky-50 flex items-center justify-center">
+            <Car className="w-5 h-5 text-sky-700" />
+          </div>
+          <CardHeader><CardTitle className="text-sm font-medium text-slate-500">Vehículos hoy</CardTitle></CardHeader>
+          <CardContent><p className="text-4xl font-mono font-bold text-slate-900">{trabajosHoy.length}</p></CardContent>
         </Card>
-        <Card><CardHeader><CardTitle>Servicio del mes</CardTitle></CardHeader>
+
+        <Card className="relative overflow-hidden">
+          <div className="absolute top-4 right-4 w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center">
+            <Star className="w-5 h-5 text-amber-600" />
+          </div>
+          <CardHeader><CardTitle className="text-sm font-medium text-slate-500">Servicio del mes</CardTitle></CardHeader>
           <CardContent>
-            <p className="text-xl font-medium">{topServNombre}</p>
+            <p className="text-xl font-semibold text-slate-900">{topServNombre}</p>
             <p className="text-sm text-slate-500">{topServCount} trabajos</p>
           </CardContent>
         </Card>
-        <Card><CardHeader><CardTitle>Ingresos hoy</CardTitle></CardHeader>
+
+        <Card className="relative overflow-hidden">
+          <div className="absolute top-4 right-4 w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center">
+            <TrendingUp className="w-5 h-5 text-emerald-600" />
+          </div>
+          <CardHeader><CardTitle className="text-sm font-medium text-slate-500">Ingresos hoy</CardTitle></CardHeader>
           <CardContent>
-            <p className="text-3xl font-mono text-green-700">
-              {formatearMoneda(Object.values(ingresosPorMetodo).reduce((a, b) => a + b, 0))}
+            <p className="text-3xl font-mono font-bold text-emerald-700">
+              {formatearMoneda(totalIngresosHoy)}
             </p>
           </CardContent>
         </Card>
       </div>
 
+      {/* Ingresos por método */}
       <Card>
         <CardHeader><CardTitle>Ingresos hoy por método</CardTitle></CardHeader>
-        <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {METODOS_PAGO.filter(m => m !== "cuenta").map(m => (
-            <div key={m}>
-              <p className="text-xs text-slate-500">{ETIQUETAS_METODO_PAGO[m]}</p>
-              <p className="font-mono">{formatearMoneda(ingresosPorMetodo[m])}</p>
+            <div key={m} className="p-3 rounded-lg bg-slate-50 border border-slate-100">
+              <p className="text-xs text-slate-500 mb-1">{ETIQUETAS_METODO_PAGO[m]}</p>
+              <p className="font-mono font-semibold text-slate-900">{formatearMoneda(ingresosPorMetodo[m])}</p>
             </div>
           ))}
         </CardContent>
       </Card>
 
+      {/* Alerta: listos sin entregar */}
       {listos.length > 0 && (
-        <Card className="border-amber-300 bg-amber-50">
-          <CardHeader><CardTitle className="text-amber-800 flex items-center gap-2"><TriangleAlert className="size-5" /> Listos sin entregar</CardTitle></CardHeader>
+        <Card className="border-amber-200 bg-amber-50/50">
+          <CardHeader>
+            <CardTitle className="text-amber-800 flex items-center gap-2">
+              <TriangleAlert className="size-5" /> Listos sin entregar
+              <Badge variant="warning" className="ml-auto">{listos.length}</Badge>
+            </CardTitle>
+          </CardHeader>
           <CardContent className="flex flex-col gap-2">
             {listos.map(t => (
               <Link
                 key={t.id}
                 href={`/trabajos/${t.id}`}
-                className="flex items-center justify-between p-2 bg-white rounded-lg hover:bg-amber-100 transition-colors cursor-pointer"
+                className="flex items-center justify-between p-3 bg-white rounded-lg border border-amber-100 hover:border-amber-300 hover:shadow-sm transition-all duration-200 cursor-pointer"
               >
                 <div>
-                  <p className="font-medium">{t.tipo_vehiculo} {t.patente && `· ${t.patente}`}</p>
+                  <p className="font-medium text-slate-900">{t.tipo_vehiculo} {t.patente && `· ${t.patente}`}</p>
                   <p className="text-xs text-slate-500">{formatearHora(t.hora)}</p>
                 </div>
                 <Badge variant="info">Listo</Badge>

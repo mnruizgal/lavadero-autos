@@ -15,7 +15,10 @@ export default async function CuentasPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold">Cuentas corrientes</h1>
+      <div>
+        <h1 className="text-2xl font-bold">Cuentas corrientes</h1>
+        <p className="text-sm text-slate-500 mt-0.5">Saldos y movimientos de clientes</p>
+      </div>
       <NuevoClienteForm />
       <div className="overflow-x-auto bg-white rounded-xl border border-slate-200">
         <table className="w-full min-w-[500px]">
@@ -28,7 +31,7 @@ export default async function CuentasPage() {
           </thead>
           <tbody>
             {clientes.map(c => (
-              <tr key={c.id} className="border-b border-slate-100 last:border-0">
+              <tr key={c.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
                 <td className="px-4 py-3">
                   <Link href={`/cuentas/${c.id}`} className="font-medium hover:underline cursor-pointer">{c.nombre}</Link>
                 </td>

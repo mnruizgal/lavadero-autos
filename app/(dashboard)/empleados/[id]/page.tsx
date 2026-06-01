@@ -97,7 +97,7 @@ export default async function EmpleadoDetallePage({
             </thead>
             <tbody>
               {pagos.map(p => (
-                <tr key={p.id} className="border-b border-slate-100 last:border-0">
+                <tr key={p.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
                   <td className="px-4 py-3">{formatearFecha(p.fecha)}</td>
                   <td className="px-4 py-3 font-mono">{formatearMoneda(Number(p.monto))}</td>
                   <td className="px-4 py-3 text-slate-600">{p.descripcion ?? "—"}</td>
@@ -125,7 +125,7 @@ export default async function EmpleadoDetallePage({
             </thead>
             <tbody>
               {trabajos.map(t => (
-                <tr key={t.id} className="border-b border-slate-100 last:border-0">
+                <tr key={t.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
                   <td className="px-4 py-3">{formatearFecha(t.fecha)}</td>
                   <td className="px-4 py-3">{nombreServicio(t.servicio_id)}</td>
                   <td className="px-4 py-3">{t.tipo_vehiculo}</td>

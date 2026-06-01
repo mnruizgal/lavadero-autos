@@ -64,7 +64,7 @@ export default async function ClienteDetallePage({
             </thead>
             <tbody>
               {movimientos.map(m => (
-                <tr key={m.id} className="border-b border-slate-100 last:border-0">
+                <tr key={m.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
                   <td className="px-4 py-3">{formatearFecha(m.fecha)}</td>
                   <td className="px-4 py-3">
                     <Badge variant={m.tipo === "pago" ? "success" : "warning"}>

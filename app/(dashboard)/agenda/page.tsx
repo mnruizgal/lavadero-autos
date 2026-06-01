@@ -29,7 +29,10 @@ export default async function AgendaPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold">Agenda</h1>
+      <div>
+        <h1 className="text-2xl font-bold">Agenda</h1>
+        <p className="text-sm text-slate-500 mt-0.5">Turnos programados</p>
+      </div>
 
       <form className="flex items-end gap-2">
         <div className="flex flex-col gap-2">
