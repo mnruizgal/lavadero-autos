@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/button";
 import { NuevoTurnoForm } from "./nuevo-turno-form";
 import { TurnoFila } from "./turno-fila";
 import type { Turno, Servicio } from "@/lib/types";
-
-function hoyISO() { return new Date().toISOString().slice(0, 10); }
+import { fechaHoyAR } from "@/lib/utils";
 
 export default async function AgendaPage({
   searchParams,
@@ -15,7 +14,7 @@ export default async function AgendaPage({
   searchParams: Promise<{ fecha?: string }>;
 }) {
   const sp = await searchParams;
-  const fecha = sp.fecha ?? hoyISO();
+  const fecha = sp.fecha ?? fechaHoyAR();
   const supabase = await createClient();
 
   const [turnosRes, servRes] = await Promise.all([

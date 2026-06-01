@@ -9,7 +9,7 @@ export async function crearServicioAction(formData: FormData) {
   const precio = Number(formData.get("precio"));
   const categoria = String(formData.get("categoria")) as CategoriaServicio;
 
-  if (!nombre || isNaN(precio) || precio < 0) {
+  if (!nombre || isNaN(precio) || precio <= 0) {
     return { error: "Datos inválidos" };
   }
 

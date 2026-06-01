@@ -7,8 +7,7 @@ import { Label } from "@/components/ui/label";
 import { TrabajoFila } from "./trabajo-fila";
 import { TotalesPie } from "./totales-pie";
 import type { Trabajo, Servicio } from "@/lib/types";
-
-function hoyISO() { return new Date().toISOString().slice(0, 10); }
+import { fechaHoyAR } from "@/lib/utils";
 
 export default async function TrabajosPage({
   searchParams,
@@ -16,7 +15,7 @@ export default async function TrabajosPage({
   searchParams: Promise<{ fecha?: string }>;
 }) {
   const sp = await searchParams;
-  const fecha = sp.fecha ?? hoyISO();
+  const fecha = sp.fecha ?? fechaHoyAR();
   const supabase = await createClient();
 
   const [trabajosRes, servRes] = await Promise.all([

@@ -2,6 +2,7 @@
 "use server";
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { fechaHoyAR } from "@/lib/utils";
 
 export async function crearEmpleadoAction(formData: FormData) {
   const nombre = String(formData.get("nombre") ?? "").trim();
@@ -28,7 +29,7 @@ export async function toggleEmpleadoAction(id: string, activo: boolean) {
 export async function registrarPagoEmpleadoAction(empleado_id: string, formData: FormData) {
   const monto = Number(formData.get("monto"));
   const descripcion = String(formData.get("descripcion") ?? "").trim() || null;
-  const fecha = String(formData.get("fecha") ?? new Date().toISOString().slice(0, 10));
+  const fecha = String(formData.get("fecha") ?? fechaHoyAR());
 
   if (isNaN(monto) || monto <= 0) return { error: "Monto inválido" };
 

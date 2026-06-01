@@ -2,17 +2,15 @@
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatearMoneda, formatearFecha } from "@/lib/utils";
+import { formatearMoneda, formatearFecha, fechaHoyAR } from "@/lib/utils";
 import { SelectorPeriodo } from "./selector-periodo";
 import { RegistrarPagoForm } from "./registrar-pago-form";
 import type { Empleado, Trabajo, PagoEmpleado, Servicio } from "@/lib/types";
 
 function inicioDeMes() {
-  const d = new Date();
-  return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0, 10);
-}
-function hoyISO() {
-  return new Date().toISOString().slice(0, 10);
+  const hoy = fechaHoyAR();
+  const [y, m] = hoy.split("-").map(Number);
+  return `${y}-${String(m).padStart(2, "0")}-01`;
 }
 
 export default async function EmpleadoDetallePage({
@@ -25,7 +23,7 @@ export default async function EmpleadoDetallePage({
   const { id } = await params;
   const sp = await searchParams;
   const desde = sp.desde ?? inicioDeMes();
-  const hasta = sp.hasta ?? hoyISO();
+  const hasta = sp.hasta ?? fechaHoyAR();
 
   const supabase = await createClient();
 

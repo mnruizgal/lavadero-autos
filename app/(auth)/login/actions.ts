@@ -19,6 +19,7 @@ export async function ingresarAction(formData: FormData) {
   });
 
   if (error) {
+    console.error("[LOGIN ERROR]", error.message, error.status, error.code);
     return { error: "Contraseña incorrecta" };
   }
 

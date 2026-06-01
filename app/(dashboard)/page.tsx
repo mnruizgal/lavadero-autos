@@ -4,34 +4,46 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { formatearMoneda, formatearHora } from "@/lib/utils";
+import { formatearMoneda, formatearHora, fechaHoyAR } from "@/lib/utils";
 import {
   ETIQUETAS_METODO_PAGO,
   METODOS_PAGO,
   type MetodoPago,
 } from "@/lib/constants";
 import { ComparacionSemanal } from "./comparacion-semanal";
+import { TriangleAlert } from "lucide-react";
 import type { Trabajo, Servicio } from "@/lib/types";
 
-function hoyISO() { return new Date().toISOString().slice(0, 10); }
+// Parsea YYYY-MM-DD como fecha local (sin desfase UTC)
+function parseFechaLocal(s: string) {
+  const [y, m, d] = s.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function fmtLocal(d: Date) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 function rangoSemana(offset: number = 0) {
-  const hoy = new Date();
+  const hoy = parseFechaLocal(fechaHoyAR());
   const dia = hoy.getDay() === 0 ? 6 : hoy.getDay() - 1;
   const lunes = new Date(hoy);
   lunes.setDate(hoy.getDate() - dia - offset * 7);
   const domingo = new Date(lunes);
   domingo.setDate(lunes.getDate() + 6);
-  return { desde: lunes.toISOString().slice(0, 10), hasta: domingo.toISOString().slice(0, 10) };
+  return { desde: fmtLocal(lunes), hasta: fmtLocal(domingo) };
 }
 
 function inicioDeMes() {
-  const d = new Date();
-  return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0, 10);
+  const hoy = parseFechaLocal(fechaHoyAR());
+  return fmtLocal(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
 }
 
 export default async function DashboardPage() {
-  const hoy = hoyISO();
+  const hoy = fechaHoyAR();
   const semActual = rangoSemana(0);
   const semAnterior = rangoSemana(1);
   const inicioMes = inicioDeMes();
@@ -115,7 +127,7 @@ export default async function DashboardPage() {
 
       {listos.length > 0 && (
         <Card className="border-amber-300 bg-amber-50">
-          <CardHeader><CardTitle className="text-amber-800">⚠ Listos sin entregar</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-amber-800 flex items-center gap-2"><TriangleAlert className="size-5" /> Listos sin entregar</CardTitle></CardHeader>
           <CardContent className="flex flex-col gap-2">
             {listos.map(t => (
               <Link

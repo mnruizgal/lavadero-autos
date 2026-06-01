@@ -14,8 +14,7 @@ import {
 import { NuevoGastoForm } from "./nuevo-gasto-form";
 import { CierreCaja } from "./cierre-caja";
 import type { Trabajo, Gasto, MovimientoCuenta } from "@/lib/types";
-
-function hoyISO() { return new Date().toISOString().slice(0, 10); }
+import { fechaHoyAR } from "@/lib/utils";
 
 export default async function CajaPage({
   searchParams,
@@ -23,8 +22,8 @@ export default async function CajaPage({
   searchParams: Promise<{ desde?: string; hasta?: string }>;
 }) {
   const sp = await searchParams;
-  const desde = sp.desde ?? hoyISO();
-  const hasta = sp.hasta ?? hoyISO();
+  const desde = sp.desde ?? fechaHoyAR();
+  const hasta = sp.hasta ?? fechaHoyAR();
   const supabase = await createClient();
 
   const [trabRes, gastosRes, cobrosRes] = await Promise.all([
