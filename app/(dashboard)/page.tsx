@@ -55,9 +55,9 @@ export default async function DashboardPage() {
       supabase.from("trabajos").select("*").eq("fecha", hoy),
       supabase.from("trabajos").select("*").eq("estado", "listo").order("hora"),
       supabase.from("trabajos").select("precio_cobrado,metodo_pago,fecha")
-        .gte("fecha", semActual.desde).lte("fecha", semActual.hasta).neq("metodo_pago", "cuenta"),
+        .gte("fecha", semActual.desde).lte("fecha", semActual.hasta),
       supabase.from("trabajos").select("precio_cobrado,metodo_pago,fecha")
-        .gte("fecha", semAnterior.desde).lte("fecha", semAnterior.hasta).neq("metodo_pago", "cuenta"),
+        .gte("fecha", semAnterior.desde).lte("fecha", semAnterior.hasta),
       supabase.from("trabajos").select("servicio_id").gte("fecha", inicioMes).lte("fecha", hoy),
       supabase.from("servicios").select("id,nombre"),
     ]);
@@ -84,10 +84,10 @@ export default async function DashboardPage() {
 
   // Ingresos hoy por método
   const ingresosPorMetodo: Record<MetodoPago, number> = {
-    efectivo: 0, transferencia: 0, debito: 0, credito: 0, cuenta: 0,
+    efectivo: 0, transferencia: 0, debito: 0, credito: 0,
   };
   for (const t of trabajosHoy) {
-    if (t.metodo_pago !== "cuenta") ingresosPorMetodo[t.metodo_pago] += Number(t.precio_cobrado);
+    ingresosPorMetodo[t.metodo_pago] += Number(t.precio_cobrado);
   }
   const totalIngresosHoy = Object.values(ingresosPorMetodo).reduce((a, b) => a + b, 0);
 
@@ -136,7 +136,7 @@ export default async function DashboardPage() {
       <Card>
         <CardHeader><CardTitle>Ingresos hoy por método</CardTitle></CardHeader>
         <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {METODOS_PAGO.filter(m => m !== "cuenta").map(m => (
+          {METODOS_PAGO.map(m => (
             <div key={m} className="p-3 rounded-lg bg-slate-50 border border-slate-100">
               <p className="text-xs text-slate-500 mb-1">{ETIQUETAS_METODO_PAGO[m]}</p>
               <p className="font-mono font-semibold text-slate-900">{formatearMoneda(ingresosPorMetodo[m])}</p>

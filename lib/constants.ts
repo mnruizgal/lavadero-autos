@@ -17,7 +17,6 @@ export const METODOS_PAGO = [
   "transferencia",
   "debito",
   "credito",
-  "cuenta",
 ] as const;
 export type MetodoPago = (typeof METODOS_PAGO)[number];
 
@@ -36,7 +35,6 @@ export const ETIQUETAS_METODO_PAGO: Record<MetodoPago, string> = {
   transferencia: "Transferencia",
   debito: "Débito",
   credito: "Crédito",
-  cuenta: "Cuenta corriente",
 };
 
 export const ETIQUETAS_ESTADO_TRABAJO: Record<EstadoTrabajo, string> = {

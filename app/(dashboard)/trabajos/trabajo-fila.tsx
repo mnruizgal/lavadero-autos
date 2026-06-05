@@ -55,12 +55,14 @@ export function TrabajoFila({ trabajo, nombreServicio }: Props) {
           <Badge variant={VARIANTE_ESTADO[trabajo.estado]}>{ETIQUETAS_ESTADO_TRABAJO[trabajo.estado]}</Badge>
         </div>
         <Link href={`/trabajos/${trabajo.id}`} className="font-medium text-slate-900 hover:text-sky-700 transition-colors cursor-pointer block group">
+          {trabajo.nombre_cliente && <span className="text-sky-700">{trabajo.nombre_cliente} — </span>}
           {nombreServicio} — {trabajo.tipo_vehiculo}
           <ChevronRight className="inline w-4 h-4 text-slate-300 group-hover:text-sky-700 transition-colors ml-1" />
         </Link>
         <p className="text-sm text-slate-500 mt-0.5">
           {formatearMoneda(Number(trabajo.precio_cobrado))} · {ETIQUETAS_METODO_PAGO[trabajo.metodo_pago]}
           {trabajo.patente && ` · ${trabajo.patente}`}
+          {trabajo.modelo_vehiculo && ` · ${trabajo.modelo_vehiculo}`}
         </p>
       </div>
       {siguiente && (

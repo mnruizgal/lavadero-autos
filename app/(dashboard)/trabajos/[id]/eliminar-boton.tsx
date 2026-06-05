@@ -14,7 +14,7 @@ export function EliminarBoton({ id }: { id: string }) {
     <ConfirmarDialog
       trigger={<Button variant="destructive">Eliminar trabajo</Button>}
       titulo="¿Eliminar trabajo?"
-      descripcion="Esta acción no se puede deshacer. Si el trabajo está en cuenta corriente, también se eliminará el cargo asociado."
+      descripcion="Esta acción no se puede deshacer. Se eliminará el registro del trabajo."
       textoConfirmar="Eliminar"
       onConfirmar={() =>
         startTransition(async () => {

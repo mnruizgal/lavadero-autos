@@ -9,7 +9,6 @@ export function TotalesPie({ trabajos }: { trabajos: Trabajo[] }) {
     transferencia: 0,
     debito: 0,
     credito: 0,
-    cuenta: 0,
   };
   for (const t of trabajos) {
     totales[t.metodo_pago] += Number(t.precio_cobrado);

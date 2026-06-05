@@ -51,6 +51,12 @@ export function fechaHoyAR(): string {
   }).format(new Date());
 }
 
+// Link de WhatsApp: extrae solo dígitos del teléfono
+export function linkWhatsApp(telefono: string): string {
+  const digitos = telefono.replace(/\D/g, "");
+  return `https://wa.me/${digitos}`;
+}
+
 // Obtiene hora actual en Argentina como HH:MM:SS
 export function horaAhoraAR(): string {
   return new Intl.DateTimeFormat("en-GB", {

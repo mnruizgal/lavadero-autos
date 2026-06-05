@@ -22,7 +22,7 @@ const ITEMS = [
   { href: "/agenda", label: "Agenda", icon: Calendar },
   { href: "/caja", label: "Caja", icon: Wallet },
   { href: "/servicios", label: "Servicios", icon: ListChecks },
-  { href: "/cuentas", label: "Cuentas", icon: Users },
+  { href: "/clientes", label: "Clientes", icon: Users },
   { href: "/empleados", label: "Empleados", icon: UserCog },
 ];
 

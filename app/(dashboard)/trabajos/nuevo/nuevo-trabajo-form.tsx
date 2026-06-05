@@ -1,4 +1,4 @@
-// Formulario nuevo trabajo: 4 campos visibles + sección colapsable + selector de cliente si es cuenta
+// Formulario nuevo trabajo: datos del cliente + servicio + pago + sección colapsable
 "use client";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,29 +10,49 @@ import {
   ETIQUETAS_METODO_PAGO,
 } from "@/lib/constants";
 import { crearTrabajoAction } from "../actions";
-import type { Servicio, Empleado, ClienteCuenta, Turno } from "@/lib/types";
+import type { Servicio, Empleado, Turno } from "@/lib/types";
+
+interface ClientePrevio {
+  nombre: string;
+  telefono: string | null;
+  modelo: string | null;
+}
 
 interface Props {
   servicios: Servicio[];
   empleados: Empleado[];
-  clientes: ClienteCuenta[];
+  clientesPrevios: ClientePrevio[];
   turno?: Turno | null;
 }
 
-export function NuevoTrabajoForm({ servicios, empleados, clientes, turno }: Props) {
+export function NuevoTrabajoForm({ servicios, empleados, clientesPrevios, turno }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [servicioId, setServicioId] = useState(turno?.servicio_id ?? servicios[0]?.id ?? "");
   const [precio, setPrecio] = useState<number>(
     servicios.find(s => s.id === (turno?.servicio_id ?? servicios[0]?.id))?.precio ?? 0
   );
-  const [metodoPago, setMetodoPago] = useState<string>("efectivo");
   const [extras, setExtras] = useState(false);
+
+  // Campos de cliente con auto-relleno
+  const [nombreCliente, setNombreCliente] = useState(turno?.nombre_cliente ?? "");
+  const [telefonoCliente, setTelefonoCliente] = useState(turno?.telefono ?? "");
+  const [modeloVehiculo, setModeloVehiculo] = useState("");
 
   function onServicioChange(id: string) {
     setServicioId(id);
     const s = servicios.find(x => x.id === id);
     if (s) setPrecio(Number(s.precio));
+  }
+
+  // Auto-rellenar teléfono y modelo cuando el nombre coincide con un cliente previo
+  function onNombreChange(valor: string) {
+    setNombreCliente(valor);
+    const match = clientesPrevios.find(c => c.nombre.toLowerCase() === valor.toLowerCase());
+    if (match) {
+      if (match.telefono) setTelefonoCliente(match.telefono);
+      if (match.modelo) setModeloVehiculo(match.modelo);
+    }
   }
 
   function onSubmit(fd: FormData) {
@@ -47,6 +67,54 @@ export function NuevoTrabajoForm({ servicios, empleados, clientes, turno }: Prop
     <form action={onSubmit} className="flex flex-col gap-4">
       {turno && <input type="hidden" name="turno_id" value={turno.id} />}
 
+      {/* --- Datos del cliente --- */}
+      <div className="p-4 bg-white rounded-xl border border-slate-200 flex flex-col gap-4">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Cliente</p>
+
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="nombre_cliente">Nombre del cliente</Label>
+          <Input
+            id="nombre_cliente"
+            name="nombre_cliente"
+            list="clientes-previos"
+            value={nombreCliente}
+            onChange={e => onNombreChange(e.target.value)}
+            placeholder="Ej: Juan Pérez"
+            autoComplete="off"
+          />
+          <datalist id="clientes-previos">
+            {clientesPrevios.map(c => (
+              <option key={c.nombre} value={c.nombre} />
+            ))}
+          </datalist>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="telefono_cliente">Teléfono</Label>
+            <Input
+              id="telefono_cliente"
+              name="telefono_cliente"
+              type="tel"
+              value={telefonoCliente}
+              onChange={e => setTelefonoCliente(e.target.value)}
+              placeholder="Ej: 2614001234"
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="modelo_vehiculo">Modelo del vehículo</Label>
+            <Input
+              id="modelo_vehiculo"
+              name="modelo_vehiculo"
+              value={modeloVehiculo}
+              onChange={e => setModeloVehiculo(e.target.value)}
+              placeholder="Ej: VW Gol 2019"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* --- Datos del trabajo --- */}
       <div className="flex flex-col gap-2">
         <Label htmlFor="servicio_id">Servicio</Label>
         <select
@@ -81,8 +149,6 @@ export function NuevoTrabajoForm({ servicios, empleados, clientes, turno }: Prop
         <select
           id="metodo_pago"
           name="metodo_pago"
-          value={metodoPago}
-          onChange={e => setMetodoPago(e.target.value)}
           required
           className="h-11 rounded-lg border border-slate-200 px-3 bg-white"
         >
@@ -104,23 +170,7 @@ export function NuevoTrabajoForm({ servicios, empleados, clientes, turno }: Prop
         />
       </div>
 
-      {metodoPago === "cuenta" && (
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="cliente_cuenta_id">Cliente con cuenta</Label>
-          <select
-            id="cliente_cuenta_id"
-            name="cliente_cuenta_id"
-            required
-            className="h-11 rounded-lg border border-slate-200 px-3 bg-white"
-          >
-            <option value="">— Elegir cliente —</option>
-            {clientes.map(c => (
-              <option key={c.id} value={c.id}>{c.nombre}</option>
-            ))}
-          </select>
-        </div>
-      )}
-
+      {/* --- Más datos (colapsable) --- */}
       <details open={extras} onToggle={(e) => setExtras((e.target as HTMLDetailsElement).open)} className="border border-slate-200 rounded-xl bg-white">
         <summary className="cursor-pointer px-4 py-3 font-medium select-none">Más datos (opcional)</summary>
         <div className="p-4 pt-0 flex flex-col gap-4">

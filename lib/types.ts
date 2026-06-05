@@ -34,25 +34,6 @@ export interface PagoEmpleado {
   created_at: string;
 }
 
-export interface ClienteCuenta {
-  id: string;
-  nombre: string;
-  telefono: string | null;
-  saldo: number;
-  created_at: string;
-}
-
-export interface MovimientoCuenta {
-  id: string;
-  cliente_id: string;
-  trabajo_id: string | null;
-  fecha: string;
-  monto: number;
-  tipo: "cargo" | "pago";
-  descripcion: string | null;
-  created_at: string;
-}
-
 export interface Turno {
   id: string;
   fecha: string;
@@ -72,6 +53,9 @@ export interface Trabajo {
   turno_id: string | null;
   fecha: string;
   hora: string;
+  nombre_cliente: string | null;
+  telefono_cliente: string | null;
+  modelo_vehiculo: string | null;
   tipo_vehiculo: TipoVehiculo;
   patente: string | null;
   servicio_id: string;
